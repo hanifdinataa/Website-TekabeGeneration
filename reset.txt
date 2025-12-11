@@ -1,0 +1,10 @@
+<?php
+require_once __DIR__ . '/config/config.php';
+$pdo = getPDO();
+
+$newpass = 'tekabe123';
+$hash = password_hash($newpass, PASSWORD_DEFAULT);
+
+$pdo->query("UPDATE admins SET password_hash = '$hash' WHERE username = 'admin'");
+
+echo "Password admin telah direset ke: $newpass";
